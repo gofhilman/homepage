@@ -4,8 +4,48 @@ import gcsIcon from "../assets/Cloud_Storage-512-color.svg";
 import bigqueryIcon from "../assets/BigQuery-512-color.svg";
 import dbtIcon from "../assets/dbt-bit-standalone.png";
 import cloudinaryIcon from "../assets/cloudinary_cloud_glyph_regular.svg";
+import geminiIcon from "../assets/Google-gemini-icon.webp";
+import xenditIcon from "../assets/07-xendit_monogram_light.svg";
 
 const projects = [
+  {
+    title: "End-to-End Secondhand Marketplace",
+    description: [
+      "Built an end-to-end in-person secondhand marketplace with a React Router PWA, admin console, and Go API covering listing, chat, reservation, meetup, payment, and QR handover",
+      "Designed a modular monolith of DDD hexagonal Go modules, keeping money-moving flows atomic in shared PostgreSQL transactions with row locks and idempotency keys",
+      "Implemented hybrid search across a 900-category tree, fusing PostgreSQL full-text and pgvector results with reciprocal rank fusion and Gemini embeddings",
+      "Shipped Gemini-assisted listing drafts, real-time WebSocket chat, Xendit checkout and payouts, an append-only wallet ledger, and web push",
+      "Generated TypeScript and Go from a shared OpenAPI contract and deployed the apps and API as separate Railway services with Docker-based local preview",
+    ],
+    images: [
+      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1796114243/hqelax6ongadhaq8jgx0.png",
+      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1796114236/vq9kdhcukwkes3kje2ps.png",
+      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1796114237/bw9rzwo6q4sswb1ixz3y.png",
+      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1796114245/yjnushwrzijhcsrn6ios.png",
+      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1796114236/bxocjzuktgwfvnjynfzp.png",
+      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1796114234/wjs1uyg1ebepunjcp2qc.png",
+      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1796114235/blrptemhbsvbzkigt4dk.png",
+      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1796114231/dwzqoadlg4tlwoo1me4s.png",
+      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1796114231/gfnhq5hlirzy9kaetsmm.png",
+    ],
+    tools: [
+      { name: "Go", icon: "devicon-go-plain" },
+      { name: "TypeScript", icon: "devicon-typescript-plain" },
+      { name: "React", icon: "devicon-react-original" },
+      { name: "React Router", icon: "devicon-reactrouter-plain" },
+      { name: "Vite", icon: "devicon-vitejs-plain" },
+      { name: "Tailwind CSS", icon: "devicon-tailwindcss-original" },
+      { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
+      { name: "Docker", icon: "devicon-docker-plain" },
+      { name: "OpenAPI", icon: "devicon-openapi-plain" },
+      { name: "Google Gemini", svg: geminiIcon },
+      { name: "Xendit", svg: xenditIcon },
+      { name: "Cloudinary", svg: cloudinaryIcon },
+      { name: "Railway", icon: "devicon-railway-original" },
+      { name: "GitHub Actions", icon: "devicon-githubactions-plain" },
+    ],
+    liveLink: "https://seken.web.id",
+  },
   {
     title: "AI Economic Index",
     description: [
@@ -33,39 +73,6 @@ const projects = [
     ],
     liveLink: "https://gofhilman.github.io/ai-economic-index/",
     sourceLink: "https://github.com/gofhilman/ai-economic-index",
-  },
-  {
-    title: "Private, Group, and Global Chat App",
-    description: [
-      "Built a full-stack messaging app with global, private, and group conversations in a responsive mobile-first interface",
-      "Implemented JWT authentication, guest access, user profiles, avatar uploads, and image messaging",
-      "Added core chat UX features like read tracking, online/offline presence, searchable user discovery, and group creation/editing",
-      "Designed the app for reliability with retry-based API/database handling and polling-driven near real-time updates",
-    ],
-    images: [
-      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1773848225/Slide1_qcuc55.jpg",
-      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1773849570/Slide4_c20kyd.jpg",
-      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1773848225/Slide2_zu38mw.jpg",
-      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1773849567/Slide3_kwfg9m.jpg",
-      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1773848257/Screenshot_2026-03-18_220853_wiujic.png",
-      "https://res.cloudinary.com/dwyzndpyq/image/upload/v1773849544/Screenshot_2026-03-18_225825_waebqc.png",
-    ],
-    tools: [
-      { name: "Node.js", icon: "devicon-nodejs-plain" },
-      { name: "Express", icon: "devicon-express-original" },
-      { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
-      { name: "Prisma ORM", icon: "devicon-prisma-original" },
-      { name: "Cloudinary", svg: cloudinaryIcon },
-      { name: "Passport.js", icon: "devicon-passport-plain" },
-      { name: "React Router", icon: "devicon-reactrouter-plain" },
-      { name: "React", icon: "devicon-react-original" },
-      { name: "Tailwind CSS", icon: "devicon-tailwindcss-original" },
-      { name: "Vite", icon: "devicon-vitejs-plain" },
-      { name: "shadcn/ui", svg: shadcnIcon },
-      { name: "Motion", icon: "devicon-framermotion-original" },
-    ],
-    liveLink: "https://secrechat.pages.dev/",
-    sourceLink: "https://github.com/gofhilman/messaging-app",
   },
   {
     title: "Where's Scorpion?",

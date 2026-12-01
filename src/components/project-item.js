@@ -24,6 +24,19 @@ class ProjectItem extends HTMLElement {
     const { title, description, images, tools, liveLink, sourceLink } =
       this._project;
 
+    const sourceLinkAction = sourceLink
+      ? `
+          <a
+            class="project-action project-action--secondary"
+            href="${sourceLink}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="devicon-github-original" aria-hidden="true"></i>
+            <span>Source code</span>
+          </a>`
+      : "";
+
     this.innerHTML = `
       <article>
         <div class="embla">
@@ -75,15 +88,7 @@ class ProjectItem extends HTMLElement {
             <img class="project-action__icon" src="${globe}" alt="" />
             <span>View live</span>
           </a>
-          <a
-            class="project-action project-action--secondary"
-            href="${sourceLink}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="devicon-github-original" aria-hidden="true"></i>
-            <span>Source code</span>
-          </a>
+          ${sourceLinkAction}
         </div>
       </article>
     `;

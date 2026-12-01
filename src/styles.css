@@ -136,6 +136,11 @@
     backdrop-filter: blur(10px);
   }
 
+  /* When a project has only one action (e.g. no source link), let it fill the row. */
+  .project-action:only-child {
+    @apply lg:col-span-full;
+  }
+
   .project-action__icon {
     @apply inline-block w-[18px] lg:w-[20px];
     filter: brightness(0) saturate(100%);

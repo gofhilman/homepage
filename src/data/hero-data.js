@@ -4,9 +4,8 @@ const heroData = {
   greeting: "Hi, I'm",
   name: "Hilman Fikry",
   typingStrings: ["Software Engineer.", "Web Developer.", "Data Engineer."],
-  bio: `I'm a software and data engineer, passionate about building scalable
-applications and robust data pipelines with clean architecture and
-DevOps practices.`,
+  bio: `I'm a software and data engineer passionate about building high-quality applications 
+  and data pipelines with a focus on maintainability, reliability, performance, and scalability.`,
   profileImage: profileImage,
   profileAlt: "A portrait of Hilman Fikry",
   resumeCta: "Download resume",
