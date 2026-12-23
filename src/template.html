@@ -1,30 +1,36 @@
 <!doctype html>
-<html class="scroll-smooth" lang="en">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hilman Fikry | Indonesia</title>
-    <link href="./assets/favicon-hilman.jpg" rel="icon" type="image/jpeg" />
+    <meta name="color-scheme" content="light only" />
+    <meta
+      name="description"
+      content="Placeholder description for the personal homepage of Hilman Fikry."
+    />
+    <title>Hilman Fikry</title>
+    <link href="./assets/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
     />
   </head>
-  <body class="px-[8px] lg:px-[50px]">
-    <site-header></site-header>
-
-    <main class="relative z-0 pt-[72px] lg:pt-[100px]">
-      <hero-section></hero-section>
-
-      <projects-section></projects-section>
-
-      <blog-section></blog-section>
-
-      <contact-section></contact-section>
-
-    </main>
-
-    <site-footer></site-footer>
+  <body class="is-loading">
+    <div class="site-wrapper">
+      <div class="site-main">
+        <div class="inner">
+          <site-header></site-header>
+          <home-section></home-section>
+          <about-section></about-section>
+          <projects-section></projects-section>
+          <blog-section></blog-section>
+          <contact-section></contact-section>
+          <changelog-section></changelog-section>
+          <site-footer></site-footer>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

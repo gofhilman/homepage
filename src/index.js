@@ -1,10 +1,14 @@
 import "./styles.css";
 
-// Import Web Components
 import "./components/site-header";
-import "./components/hero-section";
-import "./components/project-item";
+import "./components/home-section";
+import "./components/about-section";
 import "./components/projects-section";
 import "./components/blog-section";
 import "./components/contact-section";
+import "./components/changelog-section";
 import "./components/site-footer";
+
+import initSectionRouter from "./modules/section-router";
+
+initSectionRouter();

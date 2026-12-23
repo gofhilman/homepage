@@ -1,53 +1,13 @@
-import HeaderTyping from "../modules/header-typing";
 import siteData from "../data/site-data";
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
-    const { title, navLinks } = siteData.header;
-
     this.innerHTML = `
-      <header
-        class="progress-bar fixed inset-x-0 top-0 z-1 flex items-center justify-between bg-white/20 px-[10px] py-[20px] backdrop-blur-sm md:px-[50px] md:py-[18px]"
-      >
-        <h1
-          class="mr-3 text-base font-semibold whitespace-nowrap md:mr-10 md:text-3xl"
-        >
-          <a href="/">
-            <pre class="font-sans">&lt; <span id="head-typing"></span
-              ><span id="head-cursor"></span> /&gt;</pre>
-          </a>
-        </h1>
-        <nav>
-          <ul
-            class="flex items-center justify-center gap-x-2 text-sm font-medium md:gap-x-5 md:text-2xl"
-          >
-            ${navLinks
-              .map(
-                (link) => `
-              <li><a href="${link.url}">${link.label}</a></li>
-            `,
-              )
-              .join("")}
-          </ul>
-        </nav>
+      <header class="site-header">
+        <p class="site-title"><a href="#home">${siteData.title}</a></p>
+        <hr class="divider" />
       </header>
     `;
-
-    const headerTyping = new HeaderTyping(title);
-    const headTypingEl = this.querySelector("#head-typing");
-    const headCursorEl = this.querySelector("#head-cursor");
-
-    this.typingInterval = setInterval(() => {
-      headerTyping.type();
-      if (headTypingEl) headTypingEl.textContent = headerTyping.typedString;
-      if (headCursorEl) headCursorEl.textContent = headerTyping.cursor;
-    }, 120);
-  }
-
-  disconnectedCallback() {
-    if (this.typingInterval) {
-      clearInterval(this.typingInterval);
-    }
   }
 }
 

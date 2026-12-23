@@ -1,51 +1,111 @@
-import arrowIcon from "../assets/arrow-down-right.svg";
 import contactData from "../data/contact-data";
 
 class ContactSection extends HTMLElement {
   connectedCallback() {
-    this.render();
-  }
-
-  render() {
-    const { name, description, links } = contactData;
+    const { paragraphs, closingLabel, fields, submitLabel, successMessage } =
+      contactData;
 
     this.innerHTML = `
-      <section
-        class="separator grid justify-items-center pb-10 lg:grid-flow-col lg:grid-rows-[max-content_1fr] lg:justify-items-stretch"
-        id="contact"
-      >
-        <h2>
-          ${name}
-          <img
-            class="inline-block w-10 translate-y-3"
-            src="${arrowIcon}"
-            alt=""
-          />
-        </h2>
-        <p class="mx-3 my-3 text-xl lg:ml-15">
-          ${description}
-        </p>
-        <article
-          class="mt-[20px] justify-self-stretch lg:row-span-full lg:mt-[60px]"
-        >
-          <h3 class="text-center">Get in touch</h3>
-          <address>
-            ${links
-              .map(
-                (link) => `
-              <article>
-                <a href="${link.url}">
-                  <img src="${link.icon}" alt="${link.label} logo" />
-                  <p>${link.label}</p>
-                </a>
-              </article>
-            `,
-              )
-              .join("")}
-          </address>
-        </article>
+      <section class="section" data-section="contact">
+        <h2>Contact</h2>
+        <div class="text-block">
+          ${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+          <p><strong>${closingLabel}</strong></p>
+        </div>
+        <form class="contact-form">
+          <div class="field">
+            <input
+              type="text"
+              name="name"
+              id="contact-name"
+              placeholder="${fields.namePlaceholder}"
+              maxlength="128"
+              required
+            />
+          </div>
+          <div class="field">
+            <input
+              type="text"
+              name="company"
+              id="contact-company"
+              placeholder="${fields.companyPlaceholder}"
+              maxlength="128"
+            />
+          </div>
+          <div class="field">
+            <input
+              type="email"
+              name="email"
+              id="contact-email"
+              placeholder="${fields.emailPlaceholder}"
+              maxlength="128"
+              required
+            />
+          </div>
+          <div class="field">
+            <input
+              type="tel"
+              name="phone"
+              id="contact-phone"
+              placeholder="${fields.phonePlaceholder}"
+              pattern="[0-9\\-\\(\\)+ #*]+"
+              minlength="7"
+              maxlength="28"
+            />
+          </div>
+          <div class="field">
+            <input
+              type="text"
+              name="subject"
+              id="contact-subject"
+              placeholder="${fields.subjectPlaceholder}"
+              maxlength="128"
+              required
+            />
+          </div>
+          <div class="field">
+            <textarea
+              name="message"
+              id="contact-message"
+              placeholder="${fields.messagePlaceholder}"
+              maxlength="16384"
+              required
+            ></textarea>
+          </div>
+          <div class="field">
+            <div class="checkbox">
+              <input
+                type="checkbox"
+                name="consent"
+                id="contact-consent"
+                required
+              />
+              <label for="contact-consent">
+                <span>${fields.consentLabel}</span>
+              </label>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="button">${submitLabel}</button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </section>
     `;
+
+    const form = this.querySelector(".contact-form");
+    const status = this.querySelector(".form-status");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      status.textContent = successMessage;
+      form.reset();
+    });
   }
 }
 

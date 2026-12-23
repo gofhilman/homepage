@@ -1,35 +1,20 @@
-import emailIcon from "../assets/email.svg";
-import rssIcon from "../assets/rss.svg";
-import linkedinIcon from "../assets/linkedin-svgrepo-com.svg";
-
 const contactData = {
-  name: "Hilman Fikry",
-  description: "A software and data engineer from Indonesia",
-  links: [
-    {
-      label: "Email",
-      url: "mailto:hilman12fikry@gmail.com",
-      icon: emailIcon,
-    },
-    {
-      label: "Blog",
-      url: "https://blog.gofhilman.my.id/",
-      icon: rssIcon,
-      external: true,
-    },
-    {
-      label: "Github",
-      url: "https://github.com/gofhilman",
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
-      external: true,
-    },
-    {
-      label: "LinkedIn",
-      url: "https://www.linkedin.com/in/hilman-fikry/",
-      icon: linkedinIcon,
-      external: true,
-    },
+  paragraphs: [
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder contact introduction copy goes here.",
+    "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Another placeholder paragraph for the contact section.",
   ],
+  closingLabel: "Contact me:",
+  fields: {
+    namePlaceholder: "Your Name",
+    companyPlaceholder: "Organization (optional)",
+    emailPlaceholder: "Email",
+    phonePlaceholder: "Phone Number (optional)",
+    subjectPlaceholder: "Subject",
+    messagePlaceholder: "Message",
+    consentLabel: "I accept the above information will be used to contact me.",
+  },
+  submitLabel: "Submit",
+  successMessage: "Thank you! Placeholder confirmation message.",
 };
 
 export default contactData;

@@ -1,18 +1,35 @@
 const siteData = {
-  header: {
-    title: "Hilman Fikry",
-    navLinks: [
-      { label: "About", url: "#about" },
-      { label: "Projects", url: "#projects" },
-      { label: "Blog", url: "#blog" },
-      { label: "Contact", url: "#contact" },
-    ],
-  },
-  footer: {
-    copyright: `&copy; ${new Date().getFullYear()} Hilman Fikry | The code for this website is open source.`,
-    githubRepo: "https://github.com/gofhilman/homepage",
-    githubLabel: "View on Github",
-  },
+  title: "Hilman Fikry",
+  navLinks: [
+    { label: "Home", section: "home" },
+    { label: "About", section: "about" },
+    { label: "Projects", section: "projects" },
+    { label: "Blog", section: "blog" },
+    { label: "Contact", section: "contact" },
+    { label: "Changelog", section: "changelog" },
+  ],
+  socialLinks: [
+    {
+      label: "GitHub",
+      url: "https://github.com/gofhilman",
+      icon: "github",
+    },
+    {
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/hilman-fikry/",
+      icon: "linkedin",
+    },
+    {
+      label: "Bluesky",
+      url: "https://bsky.app/profile/gofhilman.bsky.social",
+      icon: "bluesky",
+    },
+    {
+      label: "Email",
+      url: "mailto:hilman12fikry@gmail.com",
+      icon: "email",
+    },
+  ],
 };
 
 export default siteData;

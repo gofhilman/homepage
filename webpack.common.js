@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const ImageMinimizerPlugin = require("image-minimizer-webpack-plugin");
@@ -21,7 +20,7 @@ module.exports = {
     rules: [
       {
         test: /\.css$/i,
-        use: ["style-loader", "css-loader", "postcss-loader"],
+        use: ["style-loader", "css-loader"],
       },
       {
         test: /\.(png|svg|jpg|jpeg|gif|webp|avif)$/i,
@@ -52,11 +51,6 @@ module.exports = {
                   plugins: [
                     {
                       name: "preset-default",
-                      params: {
-                        overrides: {
-                          removeViewBox: false,
-                        },
-                      },
                     },
                     {
                       name: "addAttributesToSVGElement",

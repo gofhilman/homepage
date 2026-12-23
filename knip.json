@@ -1,0 +1,13 @@
+{
+  "project": ["src/**/*.js"],
+  "ignoreDependencies": [
+    "html-webpack-plugin",
+    "image-minimizer-webpack-plugin",
+    "imagemin",
+    "imagemin-gifsicle",
+    "imagemin-mozjpeg",
+    "imagemin-pngquant",
+    "imagemin-svgo",
+    "imagemin-webp"
+  ]
+}

@@ -1,12 +1,8 @@
 const blogData = {
-  sectionTitle: "Latest Posts",
-  rootUrl: "https://blog.gofhilman.my.id/",
-  apiRootUrl: "https://blog-api-production-cd65.up.railway.app",
-  archiveLabel: "See all posts",
-  loadingMessage: "Loading latest posts...",
-  emptyMessage: "No posts published yet. Visit the blog archive for more soon.",
-  errorMessage:
-    "Latest posts are temporarily unavailable. Visit the blog archive instead.",
+  paragraphs: [
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder paragraph for the blog section.",
+    "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Another placeholder paragraph for the blog section.",
+  ],
 };
 
 export default blogData;

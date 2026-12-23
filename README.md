@@ -1,33 +1,38 @@
 # Homepage
 
-Personal portfolio site for Hilman Fikry, built with vanilla JavaScript Web
-Components, Tailwind CSS, and Webpack.
+Personal homepage for Hilman Fikry, built with vanilla JavaScript Web
+Components, plain CSS, and Webpack.
 
 Live: <https://gofhilman.my.id/>
 
 ## Features
 
-- Data-driven sections for hero, projects, blog posts, and contact info
-- Typing animations in the header and hero intro
-- Project carousel powered by Embla
-- Responsive layout with smooth scrolling and a scroll progress bar
-- Asset optimization pipeline with image minimization and WebP generation
+- Single-page, hash-routed sections: Home, About, Projects, Blog, Contact, and
+  Changelog
+- Design inspired by <https://steinberg.nu/> with Silkscreen and Quicksand
+  typography, a centered layout, and soft section transitions
+- Data-driven placeholder content for all sections
+- Image optimization for production builds via `image-minimizer-webpack-plugin`
+  and imagemin (including WebP generation)
+- Placeholder blog and changelog sections
 
 ## Tech Stack
 
-- JavaScript (Web Components)
-- Tailwind CSS + PostCSS
-- Webpack (dev server, production build, asset handling)
-- Embla Carousel
+- JavaScript Web Components (no framework)
+- Plain CSS
+- Webpack 5 (dev server, production build, image optimization)
+- ESLint + Prettier
+- Knip + npm-check-updates
 
 ## Project Structure
 
-- `src/index.js` entry point and component registrations
+- `src/index.js` entry point and component registration
 - `src/template.html` base HTML shell
-- `src/styles.css` Tailwind layer styles and component classes
-- `src/components/` custom elements for each section
-- `src/data/` content sources for the UI
-- `src/assets/` images and icons
+- `src/styles.css` site styles and responsive layout
+- `src/components/` custom elements for the header, footer, and sections
+- `src/data/` placeholder content for each section
+- `src/modules/section-router.js` hash-based section navigation
+- `src/assets/` portrait and favicon
 - `webpack.common.js`, `webpack.dev.js`, `webpack.prod.js` build config
 - `dist/` production output
 
@@ -39,7 +44,13 @@ Install dependencies:
 npm install
 ```
 
-Start the dev server:
+Start the development server with live reload:
+
+```bash
+npm run dev
+```
+
+Open the site in a browser automatically:
 
 ```bash
 npm start
@@ -51,29 +62,51 @@ Build for production:
 npm run build
 ```
 
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
 ## Content Updates
 
 Edit the data files to change site content:
 
-- `src/data/hero-data.js`
-- `src/data/projects-data.js`
-- `src/data/blog-data.js`
-- `src/data/contact-data.js`
-- `src/data/site-data.js`
-
-## Deployment
-
-This site is deployed to GitHub Pages from the `dist` folder using a subtree.
-Run a production build, then push:
-
-```bash
-npm run build
-npm run deploy
-```
+- `src/data/site-data.js` — site title, footer navigation, social links
+- `src/data/home-data.js` — avatar and home intro
+- `src/data/about-data.js` — about image and paragraphs
+- `src/data/projects-data.js` — placeholder project text
+- `src/data/blog-data.js` — placeholder blog text
+- `src/data/contact-data.js` — contact copy and form placeholders
+- `src/data/changelog-data.js` — year-grouped changelog entries
 
 ## Scripts
 
-- `npm start` run the dev server with live reload
-- `npm run build` create a production build in `dist`
-- `npm run deploy` push `dist` to the `gh-pages` branch
-- `npm run format` format code with Prettier
+| Script                 | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| `npm run dev`          | Start the Webpack dev server                    |
+| `npm start`            | Start the dev server and open the browser       |
+| `npm run build`        | Create an optimized production build in `dist`  |
+| `npm run build:dev`    | Create a development-mode build in `dist`       |
+| `npm run preview`      | Serve the production config with the dev server |
+| `npm run lint`         | Lint JavaScript with ESLint                     |
+| `npm run lint:fix`     | Fix auto-fixable ESLint issues                  |
+| `npm run format`       | Format files with Prettier                      |
+| `npm run format:check` | Check formatting without writing changes        |
+| `npm run knip`         | Find unused files, exports, and dependencies    |
+| `npm run update-deps`  | Upgrade dependencies to their latest versions   |
+| `npm run check`        | Run lint, format check, and knip                |
+| `npm run deploy`       | Build and push `dist` to the `gh-pages` branch  |
+
+> Note: npm 12 blocks dependency install scripts by default. The required
+> imagemin binaries are approved in `package.json` via `allowScripts`; if you
+> reinstall on a fresh machine, approve them if npm asks:
+> `npm install-scripts approve cwebp-bin gifsicle mozjpeg pngquant-bin`.
+
+## Deployment
+
+The site is deployed to GitHub Pages from the `dist` folder using a subtree:
+
+```bash
+npm run deploy
+```

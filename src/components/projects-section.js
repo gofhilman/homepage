@@ -1,31 +1,17 @@
-import projects from "../data/projects-data";
+import projectsData from "../data/projects-data";
 
 class ProjectsSection extends HTMLElement {
   connectedCallback() {
-    this.render();
-  }
+    const { paragraphs } = projectsData;
 
-  render() {
     this.innerHTML = `
-      <section class="separator flex flex-col pb-20" id="projects">
-        <h2 class="line mb-10">Featured Projects</h2>
-        <div id="projects-container"></div>
-        <a
-          class="cta-button cta-button--primary mt-15 self-center text-xl lg:text-3xl"
-          href="https://github.com/gofhilman"
-        >
-          See other projects
-        </a>
+      <section class="section" data-section="projects">
+        <h2>Projects</h2>
+        <div class="text-block">
+          ${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+        </div>
       </section>
     `;
-
-    const container = this.querySelector("#projects-container");
-    projects.forEach((projectData) => {
-      const projectItem = document.createElement("project-item");
-      // Set the project property which triggers rendering
-      projectItem.project = projectData;
-      container.appendChild(projectItem);
-    });
   }
 }
 

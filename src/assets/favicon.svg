@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 108 108" width="100%" height="100%">
+  <defs>
+    <!-- 
+      Luma-style luminous gradient. 
+      Using userSpaceOnUse so the gradient washes smoothly over the entire logo 
+      from the top-left to the bottom-right.
+    -->
+    <linearGradient id="themeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+      <stop offset="0%" stop-color="#FFFFFF" /> <!-- Page Background Highlight -->
+      <stop offset="50%" stop-color="#F5F5F5" /> <!-- Page Background -->
+      <stop offset="100%" stop-color="#D8DCE8" /> <!-- Soft Navy-Tinted Shade -->
+    </linearGradient>
+
+    <!-- Slightly softer, wider drop shadow to give the thick strokes a premium 'lift' -->
+    <filter id="modernShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#222752" flood-opacity="0.45" />
+    </filter>
+
+    <!-- 
+      Thick Arrow Definition.
+      Stroke width increased dramatically (14px).
+      The arc and arrowhead are mathematically positioned to leave a very tight, 
+      perfectly parallel gap between the tail of one arrow and the head of the other.
+    -->
+    <g id="thick-arrow">
+      <!-- Chunky circular arc -->
+      <path 
+        d="M 28 32.7 A 28 28 0 0 1 78 50" 
+        fill="none" 
+        stroke="url(#themeGrad)" 
+        stroke-width="14" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+      />
+      <!-- Stubby, modern arrowhead tailored for readability at small scales -->
+      <path 
+        d="M 62 34 L 78 50 L 94 34" 
+        fill="none" 
+        stroke="url(#themeGrad)" 
+        stroke-width="14" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+      />
+    </g>
+  </defs>
+
+  <!-- Apply the shadow and render the thick circular exchange arrows -->
+  <g filter="url(#modernShadow)">
+    <use href="#thick-arrow" />
+    <use href="#thick-arrow" transform="rotate(180 50 50)" />
+  </g>
+</svg>
