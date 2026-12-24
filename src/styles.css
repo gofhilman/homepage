@@ -449,14 +449,12 @@ body.is-instant .section > * {
 }
 
 .content-image > .frame {
-  aspect-ratio: 1387 / 924;
   border-radius: 0.375rem;
   width: 23.125rem;
 }
 
 .content-image > .frame > img {
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .button-list {
