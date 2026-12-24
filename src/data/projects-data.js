@@ -6,7 +6,12 @@ import scorpionImage from "../assets/where-s-scorpion.png?as=webp";
 import scorpionReviewsImage from "../assets/ws-reviews.png?as=webp";
 
 const projectsData = [
-  { type: "subheader", text: "Seken" },
+  {
+    type: "subheader",
+    text:
+      "<a href='https://seken.web.id/en' target='_blank' " +
+      "rel='noopener noreferrer'>Seken</a>",
+  },
   {
     type: "image",
     src: sekenImage,
@@ -20,8 +25,10 @@ const projectsData = [
         "ads and chat, leaving people to arrange the meetup and payment themselves, then " +
         "hope the other side shows up. Seken covers the whole transaction, from AI-assisted " +
         "listings and real-time offers to reservations with a small fee, a planned meetup, " +
-        "QR handover, and a seller wallet. In-chat reports are reviewed in an admin console " +
-        "that also handles user monitoring, bans, session revocation, and an audit trail. " +
+        "QR handover, a seller wallet, and reviews after a handover. Users can " +
+        "report items from product pages or chat, and report other users in chat. Reports " +
+        "are reviewed in an admin console that also handles user monitoring, bans, session " +
+        "revocation, and an audit trail. " +
         "The goal is to make in-person secondhand deals safe enough to try, so usable items " +
         "stay in circulation instead of going to waste.",
     ],
@@ -42,7 +49,12 @@ const projectsData = [
         "<a href='#contact'>contact page</a>.",
     ],
   },
-  { type: "subheader", text: "AI Economic Index" },
+  {
+    type: "subheader",
+    text:
+      "<a href='https://gofhilman.github.io/ai-economic-index/' target='_blank' " +
+      "rel='noopener noreferrer'>AI Economic Index</a>",
+  },
   {
     type: "image",
     src: aeiImage,
@@ -81,7 +93,12 @@ const projectsData = [
         "Discord</a>.",
     ],
   },
-  { type: "subheader", text: "Where's Scorpion" },
+  {
+    type: "subheader",
+    text:
+      "<a href='https://where-s-scorpion.pages.dev/' target='_blank' " +
+      "rel='noopener noreferrer'>Where's Scorpion</a>",
+  },
   {
     type: "image",
     src: scorpionImage,
