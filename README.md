@@ -74,9 +74,9 @@ Edit the data files to change site content:
 
 - `src/data/site-data.js` — site title, footer navigation, social links
 - `src/data/home-data.js` — avatar and home intro
-- `src/data/about-data.js` — about image and paragraphs
-- `src/data/projects-data.js` — placeholder project text
-- `src/data/blog-data.js` — placeholder blog text
+- `src/data/about-data.js` — about content blocks (`paragraph`, `image`, `subheader`)
+- `src/data/projects-data.js` — placeholder project content blocks
+- `src/data/blog-data.js` — placeholder blog content blocks
 - `src/data/contact-data.js` — contact copy and form placeholders
 - `src/data/changelog-data.js` — year-grouped changelog entries
 
