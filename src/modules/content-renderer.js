@@ -7,7 +7,7 @@ function renderBlock(block) {
       return `
         <div class="image-frame content-image">
           <span class="frame">
-            <img src="${block.src}" alt="${block.alt}" loading="lazy" />
+            <img src="${block.src}" alt="${block.alt}" />
           </span>
         </div>
       `;
