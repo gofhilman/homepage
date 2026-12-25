@@ -664,6 +664,10 @@ body.is-instant .section > * {
   display: none;
 }
 
+.form-status--error {
+  color: var(--accent-color);
+}
+
 .changelog {
   width: 100%;
 }

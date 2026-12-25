@@ -2,8 +2,17 @@ import contactData from "../data/contact-data";
 
 class ContactSection extends HTMLElement {
   connectedCallback() {
-    const { paragraphs, closingLabel, fields, submitLabel, successMessage } =
-      contactData;
+    const {
+      paragraphs,
+      closingLabel,
+      fields,
+      submitLabel,
+      consentErrorMessage,
+      sendingMessage,
+      successMessage,
+      errorMessage,
+      accessKey,
+    } = contactData;
 
     this.innerHTML = `
       <section class="section" data-section="contact">
@@ -12,7 +21,12 @@ class ContactSection extends HTMLElement {
           ${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
           <p><strong>${closingLabel}</strong></p>
         </div>
-        <form class="contact-form">
+        <form
+          class="contact-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+        >
+          <input type="hidden" name="access_key" value="${accessKey}" />
           <div class="field">
             <input
               type="text"
@@ -74,12 +88,7 @@ class ContactSection extends HTMLElement {
           </div>
           <div class="field">
             <div class="checkbox">
-              <input
-                type="checkbox"
-                name="consent"
-                id="contact-consent"
-                required
-              />
+              <input type="checkbox" id="contact-consent" />
               <label for="contact-consent">
                 <span>${fields.consentLabel}</span>
               </label>
@@ -95,16 +104,55 @@ class ContactSection extends HTMLElement {
 
     const form = this.querySelector(".contact-form");
     const status = this.querySelector(".form-status");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const consentInput = form.querySelector("#contact-consent");
 
-    form.addEventListener("submit", (event) => {
+    const setStatus = (message, isError = false) => {
+      status.textContent = message;
+      status.classList.toggle("form-status--error", isError);
+    };
+
+    consentInput.addEventListener("change", () => {
+      if (consentInput.checked && status.textContent === consentErrorMessage) {
+        setStatus("");
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+
+      if (!consentInput.checked) {
+        setStatus(consentErrorMessage, true);
+        consentInput.focus();
+        return;
+      }
 
       if (!form.reportValidity()) {
         return;
       }
 
-      status.textContent = successMessage;
-      form.reset();
+      submitButton.disabled = true;
+      setStatus(sendingMessage);
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "Submission failed");
+        }
+
+        setStatus(successMessage);
+        form.reset();
+      } catch {
+        setStatus(errorMessage, true);
+      } finally {
+        submitButton.disabled = false;
+      }
     });
   }
 }

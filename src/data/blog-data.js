@@ -25,8 +25,8 @@ const blogData = [
         "interactive guide to watermarks in stream processing.",
       "I also like reading other people's blogs, with " +
         "<a href='https://www.schneier.com/' target='_blank' rel='noopener noreferrer'>" +
-        "Schneier on Security</a> as one of my favorites for recent cybersecurity writing, " +
-        "an interest of mine even though it's not my field. You can " +
+        "Schneier on Security</a> as one of my favorites for recent cybersecurity writing. " +
+        "You can " +
         "<a href='https://blog.gofhilman.my.id/how-to-subscribe-to-an-rss-feed-16/' " +
         "target='_blank' rel='noopener noreferrer'>subscribe to my blog via RSS</a> at " +
         "<a href='https://blog.gofhilman.my.id/rss.xml' target='_blank' " +
