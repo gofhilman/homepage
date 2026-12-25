@@ -9,8 +9,8 @@ Live: <https://gofhilman.my.id/>
 
 - Single-page, hash-routed sections: Home, About, Projects, Blog, Contact, and
   Changelog
-- Design inspired by <https://steinberg.nu/> with Silkscreen and Quicksand
-  typography, a centered layout, and soft section transitions
+- Silkscreen and Quicksand typography, a centered layout, and soft section
+  transitions
 - Data-driven placeholder content for all sections
 - Image optimization for production builds via `image-minimizer-webpack-plugin`
   and imagemin (including WebP generation)
