@@ -704,6 +704,22 @@ body.is-instant .section > * {
   margin-top: 0.5rem;
 }
 
+.changelog-action {
+  font-weight: 700;
+}
+
+.changelog-action--added {
+  color: #2f7a5c;
+}
+
+.changelog-action--changed {
+  color: #2f5f96;
+}
+
+.changelog-action--removed {
+  color: #b8475f;
+}
+
 .changelog-list a {
   text-decoration: underline;
 }
